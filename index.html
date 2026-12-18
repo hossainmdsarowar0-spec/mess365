@@ -435,7 +435,7 @@ function render(){
   document.documentElement.lang=lang;const A=document.getElementById("app");
   if(S.state==="load"){A.innerHTML=`<div class="wrap empty" style="padding-top:40vh">${t("loading")}</div>`;return}
   if(S.state!=="err"&&!S.me&&!S.guest){A.innerHTML=vLogin();return}
-  const tabs=S.me&&S.me.role==="family"?["family","market"]:S.me?["home","meals","money","market","family"]:["market"];
+  const tabs=S.me&&S.me.role==="family"?["family","market","settings"]:S.me?["home","meals","money","market","family"]:["market"];
   let body;
   if(S.state==="err")body=`<div class="card empty">${esc(S.err)}</div><button class="btn" data-a="retry">${t("retry")}</button>`;
   else body=({home:vHome,meals:vMeals,money:vMoney,market:vMarket,family:vFamily,settings:vSettings})[S.tab]();
