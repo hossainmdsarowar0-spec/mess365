@@ -537,7 +537,10 @@ const ACT={
     const run=(n)=>async()=>{const x=must(await db.rpc(n,{p_user:id}));if(x)return x;await loadMonth();render();toast(t("saved"))};
     D.querySelector("#mc").onclick=()=>D.close();if(D.querySelector("#ma"))D.querySelector("#ma").onclick=()=>ask(t("makeAdmin"),u.name,t("makeAdmin"),run("make_admin"));
     D.querySelector("#mr").onclick=()=>ask(t("remove"),u.name+". "+t("removeTxt"),t("remove"),run("remove_member"),1);D.showModal()},
-  async logout(){await flush();await db.rpc("logout_mess");store.del("mk_fam_session");Object.assign(S,{me:null,mess:null,m:null,fam:null,users:[],pin:false,tab:"home"});store.del("mk_cache");render()},
+  async logout(){
+    store.del("mk_fam_session");
+    if(S.me&&S.me.role==="family"){Object.assign(S,{me:null,mess:null,m:null,fam:null,users:[],pin:false,tab:"home"});render();return}
+    await flush();await db.rpc("logout_mess");Object.assign(S,{me:null,mess:null,m:null,fam:null,users:[],pin:false,tab:"home"});store.del("mk_cache");render()},
   async resetDemo(){store.del("mk_demo");demo.d=null;Object.assign(S,{me:null,m:null,fam:null,mk:null,guest:false,tab:"home"});store.del("mk_guest");await boot()}
 };
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;try{await ACT[b.dataset.a](b.dataset)}catch(x){console.error(x);toast(t(x.k||"fail"))}});
